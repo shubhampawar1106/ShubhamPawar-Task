@@ -1,0 +1,456 @@
+$ceviche-one: "Ceviche One", system-ui;
+$montserrat: "Montserrat", sans-serif;
+@use "./mixin.scss" as *;
+
+.banner-section {
+    position: relative;
+    height: 100%;
+    height: calc(100vh - 50px);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+// ---------------- TITLE ANIMATION ----------------
+.banner-title {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #000;
+    animation: titleFloat 3s ease-in-out infinite;
+
+    span {
+        font-size: 4rem;
+        color: #ff00ff;
+    }
+}
+
+@keyframes titleFloat {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+// ---------------- BUTTON ----------------
+.play-btn {
+    background: linear-gradient(180deg, #F46EF1 0%, #AB0FA1 92.59%);
+    padding: 15px 45px;
+    border: none;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c003d;
+    border-radius: 18px;
+    text-align: center;
+    transform: skew(15deg);
+    box-shadow: 0px 8px 20px rgba(255, 0, 255, 0.3);
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin: 0 auto;
+    border: 3.48px solid #FFFFFF33;
+    font-family: $ceviche-one;
+    font-weight: 400;
+    font-size: 34.78px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    z-index: 2;
+    span {
+        display: inline-block;
+        transform: skew(-10deg);
+    }
+
+    &:hover {
+        box-shadow: 0px 12px 25px rgba(255, 0, 255, 0.5);
+         border: 3.48px solid #FFFFFF33;
+    }
+    @include respond-to(xl){
+        font-size: 26px;
+    }
+    @include respond-to(lg){
+        font-size: 22px;
+    }
+    @include respond-to(md){
+        font-size: 20px;
+    }
+    @include respond-to(sm){
+        font-size: 20px;
+    }
+}
+
+// ---------------- BITCOIN FLOATING ----------------
+.btc {
+    position: absolute;
+    width: 90px;
+    animation: floatBtc 4s ease-in-out infinite;
+}
+
+@keyframes floatBtc {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+.btc-1 {
+    top: 0%;
+    right: 17%;
+    animation-delay: 0s;
+    @include respond-to(xl){
+        right: 9%;
+         width: 70px;
+    }
+      @include respond-to(lg){
+         width: 50px;
+    }
+      @include respond-to(md){
+         width: 50px;
+         top: 22%;
+    }
+}
+
+.btc-2 {
+    bottom: 20%;
+    right: 16%;
+    animation-delay: 0.7s;
+      @include respond-to(xl){
+        right: 7%;
+         width: 70px;
+    }
+      @include respond-to(lg){
+         width: 50px;
+    }
+}
+
+.btc-3 {
+    bottom: 5%;
+    left: 13%;
+    animation-delay: 1.2s;
+    width: 120px;
+    @include respond-to(xl){
+            left: 2%;
+            width: 100px;
+    }
+      @include respond-to(lg){
+         width: 70px;
+          left: 5%;
+       
+    }
+}
+
+.btc-4 {
+    left: 14%;
+      @include respond-to(xl){
+            width: 70px;
+    }
+      @include respond-to(lg){
+         width: 50px;
+         left: 5%;
+    }
+}
+
+// ---------------- SLOT MACHINE OPPOSITE FLOAT ----------------
+.slot-machine {
+    max-width: 400px;
+    right: 5%;
+    bottom: 50px;
+    animation: slotFloat 3s ease-in-out infinite;
+    margin: 0 auto;
+    @include respond-to (xl){
+         max-width: 350px;
+    }
+    @include respond-to (lg){
+         max-width: 300px;
+    }
+    @include respond-to (md){
+         max-width: 200px;
+    }
+   
+}
+
+@keyframes slotFloat {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+// ---------------- MARQUEE ----------------
+.marquee-slider {
+    background: linear-gradient(180deg, rgba(14, 14, 14, 0) -16.05%, #0E0E0E 100%);
+    height: 200px;
+    position: relative;
+    margin-top: -150px;
+}
+
+.marquee-container {
+    bottom: 0;
+    width: 100%;
+    overflow: hidden;
+    position: absolute;
+    padding: 10px 0;
+    left: 0;
+}
+
+.marquee {
+    display: flex;
+    width: 100%;
+    white-space: nowrap;
+    animation: marqueeMove 4s linear infinite;
+    justify-content: space-between;
+
+    span {
+        margin-right: 60px;
+        font-size: 22px;
+        font-weight: 700;
+      color: #fff;
+        font-family: $ceviche-one;
+font-weight: 400;
+font-size: 36px;
+line-height: 86%;
+letter-spacing: 0%;
+
+        .purple-font{
+  color:#FF00EE;
+        }
+    }
+}
+
+@keyframes marqueeMove {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+@keyframes circleGrow {
+    0% {
+        transform: scaleY(0);
+        opacity: 0.2;
+    }
+
+    100% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+
+@keyframes arrowDown {
+    0% {
+        transform: translate(-50%, 0);
+    }
+
+    100% {
+        transform: translate(-50%, 15px);
+    }
+}
+
+.arrow {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    font-size: 28px;
+    width: 2px;
+    height: 20px;
+    background: #ff00ff;
+    transform: translateX(-50%);
+    animation: arrowDrop 2s infinite ease-in-out;
+}
+
+@keyframes arrowDrop {
+    0% {
+        transform: translate(-50%, -10px);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, 15px);
+        opacity: 0;
+    }
+}
+
+.banner-container {
+    max-width: 1920px;
+}
+
+.left-banner {
+    display: flex;
+    flex-direction: column;
+    padding-left: 140px;
+
+    .heroTitle {
+        max-height: 450px;
+        object-fit: contain;
+        animation: titleFloat 3s ease-in-out infinite;
+        @include respond-to(xl){
+            max-width: 500px;
+            margin: 0 auto;
+        }
+         @include respond-to(lg){
+            max-width: 370px;
+            margin: 0 auto;
+        }
+         @include respond-to(md){
+            max-width: 270px;
+            margin: 0 auto;
+        }
+         @include respond-to(sm){
+            max-width: 350px;
+            margin: 0 auto;
+        }
+    }
+}
+
+.banner-right {
+    position: relative;
+    display: flex;
+    @include respond-to(md){
+        padding-top: 50px;
+    }
+}
+
+
+
+
+
+
+
+
+
+.arrow-button {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .circle {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 4px solid transparent;
+        border-top-color: #ff00ff;
+        border-right-color: #ff00ff;
+        border-left-color: #ff00ff;
+        transform: rotate(-90deg);
+        animation: growCircle 2s ease-in-out infinite;
+        transform: rotate(180deg);
+         animation-delay: 0s;
+    }
+
+    .arrow-inner{
+        position: relative;
+        width: 3px;
+        height: 40px;
+        background: #fff;
+        animation: bounceArrow 2.5s ease-in-out infinite;
+        margin-bottom: 54px;
+        animation-delay: 0s;
+    }
+
+    .arrow-inner::before {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-top: 15px solid #fff;
+    }
+
+    @keyframes growCircle {
+        0% {
+            clip-path: inset(0 0 100% 0);
+        }
+
+        100% {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+
+    @keyframes moveArrow {
+
+        0%,
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        50% {
+            transform: translateY(15px);
+            opacity: 0.6;
+        }
+    }
+      @keyframes bounceArrow {
+            0% {
+                transform: translateY(-30px);
+            }
+            25% {
+                transform: translateY(20px);
+            }
+            35% {
+                transform: translateY(5px);
+            }
+            45% {
+                transform: translateY(15px);
+            }
+            55% {
+                transform: translateY(10px);
+            }
+            65% {
+                transform: translateY(13px);
+            }
+            75%, 100% {
+                transform: translateY(12px);
+            }
+        }
+
+}
+.arrow-btn-wrap{
+    width: fit-content;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    background: linear-gradient(180deg, rgba(14, 14, 14, 0) 4.95%, #0E0E0E 100%);
+    transform: translateX(-50%);
+    z-index: 9;
+    padding: 5px 60px;
+}

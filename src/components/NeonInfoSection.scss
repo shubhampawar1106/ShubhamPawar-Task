@@ -1,0 +1,116 @@
+@use "./mixin.scss" as *;
+@use "./variable.scss" as *;
+
+.neon-section {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  padding: 60px 0;
+  flex-wrap: wrap;
+}
+
+.neon-card {
+  position: relative;
+  width: 550px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  transform: rotate(-2deg);
+  transition: 0.3s ease;
+  background-size: contain;
+
+  h2 {
+    font-family: $ceviche-one;
+    font-weight: 400;
+    font-size: 48px;
+    color: #FFFFFF;
+    line-height: 86%;
+    letter-spacing: 0%;
+
+
+  }
+
+  p {
+    font-family: $montserrat;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #FFFFFF;
+  }
+  .neon-input{
+    background-color: #72005A;
+    padding: 16px 12px;
+    border: 1px solid #E85FE4;
+    font-family: $montserrat;
+    width: 100%;
+    border-radius: 8px;
+  }
+  .neon-btn{
+    display: block;
+    margin-top: 12px;
+    transform: skew(10deg);
+    color: #4B024A;
+    font-family: $ceviche-one;
+font-weight: 400;
+
+font-size: 20px;
+
+line-height: 100%;
+letter-spacing: 0%;
+
+  }
+}
+
+
+.neon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+background: linear-gradient(
+  270deg,
+  rgba(88, 0, 102, 0) 0%,
+  rgba(49, 0, 57, 0.75) 60%,
+  rgba(66, 0, 77, 0.9) 100%
+);
+
+  z-index: 2;
+  /* sits above background but below content */
+  pointer-events: none;
+  /* ensures overlay doesn’t block clicks */
+}
+
+/* Keep content above overlay */
+.neon-card .content {
+  position: relative;
+  z-index: 3;
+  width: 60%;
+  @include respond-to(sm){
+    width: 100%;
+  }
+}
+
+/* BUTTON NEON EFFECT */
+.neon-btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7ce6, #c233ff);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transform: skewX(-8deg) rotate(-2deg);
+  transition: 0.25s ease;
+
+  &:hover {
+    box-shadow:
+      0 0 15px #39ffcb,
+      0 0 25px rgba(57, 255, 203, 0.5);
+  }
+}

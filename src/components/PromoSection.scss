@@ -1,0 +1,267 @@
+
+@use "./variable.scss" as *;
+@use "./mixin.scss" as *;
+.promo-section {
+  width: 100%;
+  min-height: 100vh;
+  background: url("/assets/bg.jpg") center/cover no-repeat fixed; // FIXED BG
+  padding: 80px 0;
+  position: relative;
+  overflow-x: hidden; 
+}
+
+.promo-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.promo-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+  @include respond-to(sm){
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.promo-card-wrap{
+    overflow: hidden;
+    position: relative;
+}
+.promo-card {
+  background: linear-gradient(135deg, #5a008d80, #d200af60);
+  padding:  40px;
+  border-radius: 25px;
+  display: flex;
+  align-items: flex-start !important;
+  height: 400px;
+  backdrop-filter: blur(6px);
+  margin-top: 50px;
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  @include respond-to(lg) {
+    padding: 34px 40px;
+  }
+
+  @include respond-to(md) {
+    padding: 34px 40px;
+  }
+@include respond-to(sm) {
+  height: 300px;
+}
+  .char-img {
+    position: absolute;
+    left: -56px;
+    width: 60%;
+    bottom: 36px;
+    height: 112%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .content {
+    margin-left: auto;
+    width: 60%;
+    color: #fff;
+@include respond-to(lg){
+  width: 75%;
+}
+    h2.promo-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-family: $ceviche-one;
+      font-weight: 400;
+      font-size: 50px;
+      line-height: 86%;
+      letter-spacing: 0%;
+
+      @include respond-to(xl) {
+        font-size: 40px;
+      }
+      @include respond-to(md) {
+        font-size: 32px;
+      }
+      @include respond-to(sm) {
+        font-size: 26px;
+      }
+    }
+
+    p {
+      font-size: 16px;
+      opacity: 0.9;
+      font-family: $montserrat;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 100%;
+      letter-spacing: 0%;
+    }
+
+    .play-btn {
+      margin-top: 15px;
+      width: 130px;
+      padding: 10px 0;
+      background: linear-gradient(135deg, #ff007b, #ff00d4);
+      border: none;
+      color: #4B024A;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px #ff00d470;
+      transition: 0.2s;
+      font-family: $ceviche-one;
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 100%;
+      letter-spacing: 0%;
+ @include respond-to(lg) {
+  font-size: 18px !important;
+ }
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+/* ----- BOTTOM TILTED CARD ----- */
+.bottom-card {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  background: linear-gradient(135deg, #94007e60, #2c006c60);
+  border-radius: 22px;
+  padding: 20px;
+  transform: rotate(-2deg);
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+  display: flex;
+
+  .dealer-img {
+    position: absolute;
+    right: 20px;
+    bottom: 0;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .bottom-btn {
+    position: absolute;
+    left: 40px;
+    top: 40%;
+    transform: rotate(3deg);
+    background: linear-gradient(135deg, #0fe3ff, #00bcd4);
+    padding: 18px 45px;
+    color: #000;
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 18px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #00eaff70;
+  }
+}
+.opp-promo{
+    flex-direction: row-reverse;
+    align-items: center;
+
+.content {
+    margin-right: auto;
+    margin-left: unset;
+    width: 70%;
+    color: #fff;
+
+    @include respond-to(xs) {
+      width: 100%;
+    }
+
+    @include respond-to(lg) {
+      width: 75%;
+    }
+    .play-btn {
+       @include respond-to(lg) {
+        font-size: 20px;
+       }
+    }
+  }
+
+   .char-img {
+    position: absolute;
+    right: -135px;
+    left: unset;
+    bottom: 59px;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+}
+.trapezium-button-wrap{
+    display: flex;
+    padding: 50px;
+    align-items: end;
+}
+.trapezium-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+    transform: rotate(8deg);
+  padding: 8px 70px;        
+  margin: 20px 0;
+  height: fit-content;      
+  min-height: 70px;         
+  font-family: 'Ceviche One', sans-serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;              
+  color: #004A42;
+
+  background: linear-gradient(135deg, #4bf5c3 0%, #00a9a0 100%);
+  box-shadow:
+    inset 0 4px 8px rgba(255,255,255,0.35),
+    inset 0 -4px 12px rgba(0,0,0,0.25),
+    0 8px 18px rgba(0,0,0,0.25);
+
+
+  clip-path: polygon(9% 0%, 93% 0%, 100% 100%, 0% 100%);
+
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  span {
+    display: block;
+    line-height: 1;
+  }
+
+  // &:hover {
+  //   transform: scale(1.04);
+  //   box-shadow:
+  //     inset 0 6px 12px rgba(255,255,255,0.45),
+  //     inset 0 -6px 16px rgba(0,0,0,0.35),
+  //     0 12px 28px rgba(0,0,0,0.35);
+  // }
+
+  &:active {
+    transform: scale(1.02) translateY(2px);
+  }
+    @include respond-to(lg){
+    font-size: 34px;
+  }
+    @include respond-to(md){
+    font-size: 25px;
+  }
+    @include respond-to(sm){
+    font-size: 18px;
+    padding:8px 40px;
+  }
+}
+@media screen and (max-width: 1199px) {
+      .play-btn {
+        font-size: 34px!important;
+      }
+}
